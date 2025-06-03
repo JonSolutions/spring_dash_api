@@ -12,9 +12,9 @@ public class OpenApiConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Dash Customer API")
+                        .title("Dash APIs - Customer Management System(@josefDeEmpire)")
                         .version("1.0")
-                        .description("API for managing customer operations such as registration, retrieval, and updates."));
+                        .description("Customer Management Apis performing CRUD operations such as creating, updating, deleting, and retrieving customers, orders, etc."));
     }
 }
 
