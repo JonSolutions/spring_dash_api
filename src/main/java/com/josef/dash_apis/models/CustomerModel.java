@@ -54,7 +54,7 @@ public class CustomerModel {
     @Column(name = "phone")
     private String phone;
 
-    @Column(name = "email")
+    @Column(name = "email", unique = true)
     @Email(message = "Email is not valid")
     private String email;
 
