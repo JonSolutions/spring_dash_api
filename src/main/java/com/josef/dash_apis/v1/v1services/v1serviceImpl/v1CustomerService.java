@@ -1,11 +1,11 @@
-package com.josef.dash_apis.services.service_implementation;
+package com.josef.dash_apis.v1.v1services.v1serviceImpl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.josef.dash_apis.dtos.CustomerDTO;
+import com.josef.dash_apis.v1.v1dtos.v1CustomerDTO;
 import com.josef.dash_apis.models.CustomerModel;
 import com.josef.dash_apis.repositories.CustomerRepository;
-import com.josef.dash_apis.services.service_interface.CustomerInterface;
+import com.josef.dash_apis.v1.v1services.v1serviceInterface.v1CustomerInterface;
 import org.springframework.stereotype.Service;
 
 import java.io.BufferedWriter;
@@ -15,27 +15,30 @@ import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.josef.dash_apis.config.SecurityConfig.passwordEncoder;
+
 @Service
-public class CustomerService implements CustomerInterface {
+public class v1CustomerService implements v1CustomerInterface {
     private final CustomerRepository customerRepository;
 
-    public CustomerService(CustomerRepository customerRepository){this.customerRepository = customerRepository;}
+    public v1CustomerService(CustomerRepository customerRepository){this.customerRepository = customerRepository;}
 
-    public CustomerDTO getCustomerById(Long id){
+    public v1CustomerDTO getCustomerById(Long id){
         if (!customerRepository.existsById(id)) {
             throw new RuntimeException("Customer not found");
         }
-        return CustomerDTO.fromCustomerModel_toCustomerDTO(customerRepository.findByCustomerId(id));
+        return v1CustomerDTO.fromCustomerModel_toCustomerDTO(customerRepository.findByCustomerId(id));
     }
 
-    public List<CustomerDTO> getAllCustomers(){
+    public List<v1CustomerDTO> getAllCustomers(){
         return customerRepository.findAll().stream()
-                .map(CustomerDTO::fromCustomerModel_toCustomerDTO)
+                .map(v1CustomerDTO::fromCustomerModel_toCustomerDTO)
                 .collect(Collectors.toList());
     }
 
-    public CustomerDTO addCustomer(CustomerDTO customerDTO){
-        CustomerModel newCustomer = CustomerModel.fromCustomerDTO_toCustomerModel(customerDTO);
+    public v1CustomerDTO addCustomer(v1CustomerDTO v1CustomerDTO){
+        CustomerModel newCustomer = CustomerModel.fromCustomerDTO_toCustomerModel(v1CustomerDTO);
+        newCustomer.setPassword(passwordEncoder().encode(v1CustomerDTO.getPassword()));
         customerRepository.save(newCustomer);
         try {
             try {
@@ -55,28 +58,28 @@ public class CustomerService implements CustomerInterface {
                 throw new RuntimeException(e);
             }
         }catch (Exception e){e.printStackTrace();}
-        return CustomerDTO.fromCustomerModel_toCustomerDTO(newCustomer);
+        return com.josef.dash_apis.v1.v1dtos.v1CustomerDTO.fromCustomerModel_toCustomerDTO(newCustomer);
     }
 
-    public CustomerDTO updateCustomer(Long id,CustomerDTO customerDTO){
+    public v1CustomerDTO updateCustomer(Long id, v1CustomerDTO v1CustomerDTO){
         CustomerModel existingCustomer = customerRepository.findById(id).orElseThrow(() -> new RuntimeException("Customer with ID " + id + " not found"));
 
         // Update the existing customer's fields
-        existingCustomer.setCompanyName(customerDTO.getCompanyName());
-        existingCustomer.setContactName(customerDTO.getContactName());
-        existingCustomer.setContactTitle(customerDTO.getContactTitle());
-        existingCustomer.setAddress(customerDTO.getAddress());
-        existingCustomer.setCity(customerDTO.getCity());
-        existingCustomer.setRegion(customerDTO.getRegion());
-        existingCustomer.setPostalCode(customerDTO.getPostalCode());
-        existingCustomer.setCountry(customerDTO.getCountry());
-        existingCustomer.setPhone(customerDTO.getPhone());
-        existingCustomer.setEmail(customerDTO.getEmail());
-        existingCustomer.setCreditLimit(customerDTO.getCreditLimit());
-        existingCustomer.setCustomerType(customerDTO.getCustomerType());
+        existingCustomer.setCompanyName(v1CustomerDTO.getCompanyName());
+        existingCustomer.setContactName(v1CustomerDTO.getContactName());
+        existingCustomer.setContactTitle(v1CustomerDTO.getContactTitle());
+        existingCustomer.setAddress(v1CustomerDTO.getAddress());
+        existingCustomer.setCity(v1CustomerDTO.getCity());
+        existingCustomer.setRegion(v1CustomerDTO.getRegion());
+        existingCustomer.setPostalCode(v1CustomerDTO.getPostalCode());
+        existingCustomer.setCountry(v1CustomerDTO.getCountry());
+        existingCustomer.setPhone(v1CustomerDTO.getPhone());
+        existingCustomer.setEmail(v1CustomerDTO.getEmail());
+        existingCustomer.setCreditLimit(v1CustomerDTO.getCreditLimit());
+        existingCustomer.setCustomerType(v1CustomerDTO.getCustomerType());
 
         customerRepository.save(existingCustomer);
-        return CustomerDTO.fromCustomerModel_toCustomerDTO(existingCustomer);
+        return v1CustomerDTO.fromCustomerModel_toCustomerDTO(existingCustomer);
     }
 
     public void deleteCustomer(Long id){

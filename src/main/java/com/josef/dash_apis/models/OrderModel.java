@@ -1,11 +1,8 @@
 package com.josef.dash_apis.models;
 
-import com.josef.dash_apis.dtos.OrderDTO;
+import com.josef.dash_apis.v1.v1dtos.v1OrderDTO;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.DecimalMax;
-import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.PositiveOrZero;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -70,25 +67,25 @@ public class OrderModel {
     @PositiveOrZero(message = "Total amount cannot be negative")
     private double totalAmount;
 
-    public OrderModel(OrderDTO orderDTO){
-        this.customerId = orderDTO.getCustomerId();
-        this.employeeId = orderDTO.getEmployeeId();
-        this.orderDate = orderDTO.getOrderDate();
-        this.requiredDate = orderDTO.getRequiredDate();
-        this.shippedDate = orderDTO.getShippedDate();
-        this.shipVia = orderDTO.getShipVia();
-        this.freight = orderDTO.getFreight();
-        this.shipName = orderDTO.getShipName();
-        this.shipAddress = orderDTO.getShipAddress();
-        this.shipCity = orderDTO.getShipCity();
-        this.shipRegion = orderDTO.getShipRegion();
-        this.shipPostalCode = orderDTO.getShipPostalCode();
-        this.shipCountry = orderDTO.getShipCountry();
-        this.orderStatus = orderDTO.getOrderStatus();
-        this.totalAmount = orderDTO.getTotalAmount();
+    public OrderModel(v1OrderDTO v1OrderDTO){
+        this.customerId = v1OrderDTO.getCustomerId();
+        this.employeeId = v1OrderDTO.getEmployeeId();
+        this.orderDate = v1OrderDTO.getOrderDate();
+        this.requiredDate = v1OrderDTO.getRequiredDate();
+        this.shippedDate = v1OrderDTO.getShippedDate();
+        this.shipVia = v1OrderDTO.getShipVia();
+        this.freight = v1OrderDTO.getFreight();
+        this.shipName = v1OrderDTO.getShipName();
+        this.shipAddress = v1OrderDTO.getShipAddress();
+        this.shipCity = v1OrderDTO.getShipCity();
+        this.shipRegion = v1OrderDTO.getShipRegion();
+        this.shipPostalCode = v1OrderDTO.getShipPostalCode();
+        this.shipCountry = v1OrderDTO.getShipCountry();
+        this.orderStatus = v1OrderDTO.getOrderStatus();
+        this.totalAmount = v1OrderDTO.getTotalAmount();
     }
 
-    public static OrderModel fromOrderDTO_toOrderModel(OrderDTO orderDTO) {
-        return new OrderModel(orderDTO);
+    public static OrderModel fromOrderDTO_toOrderModel(v1OrderDTO v1OrderDTO) {
+        return new OrderModel(v1OrderDTO);
     }
 }

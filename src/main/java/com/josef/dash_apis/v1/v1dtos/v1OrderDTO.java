@@ -1,4 +1,4 @@
-package com.josef.dash_apis.dtos;
+package com.josef.dash_apis.v1.v1dtos;
 
 import com.josef.dash_apis.models.OrderModel;
 import lombok.Getter;
@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 @NoArgsConstructor
-public class OrderDTO {
+public class v1OrderDTO {
     private Long customerId;
     private Long employeeId;
     private LocalDateTime orderDate;
@@ -27,7 +27,7 @@ public class OrderDTO {
     private String orderStatus;
     private double totalAmount;
 
-    public OrderDTO(OrderModel orderModel) {
+    public v1OrderDTO(OrderModel orderModel) {
         this.customerId = orderModel.getCustomerId();
         this.employeeId = orderModel.getEmployeeId();
         this.orderDate = orderModel.getOrderDate();
@@ -45,7 +45,7 @@ public class OrderDTO {
         this.totalAmount = orderModel.getTotalAmount();
     }
 
-    public static OrderDTO fromOrderModel_toOrderDTO(OrderModel orderModel) {
-        return new OrderDTO(orderModel);
+    public static v1OrderDTO fromOrderModel_toOrderDTO(OrderModel orderModel) {
+        return new v1OrderDTO(orderModel);
     }
 }

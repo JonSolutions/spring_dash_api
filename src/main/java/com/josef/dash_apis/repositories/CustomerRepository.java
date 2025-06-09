@@ -7,4 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CustomerRepository extends JpaRepository<CustomerModel, Long> {
     CustomerModel findByCustomerId(Long id);
+    CustomerModel findByEmail(String email);
 }

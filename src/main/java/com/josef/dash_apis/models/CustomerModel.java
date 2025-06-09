@@ -1,6 +1,8 @@
 package com.josef.dash_apis.models;
 
-import com.josef.dash_apis.dtos.CustomerDTO;
+import com.josef.dash_apis.enums.CustomerType;
+import com.josef.dash_apis.enums.Role;
+import com.josef.dash_apis.v1.v1dtos.v1CustomerDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
@@ -56,6 +58,9 @@ public class CustomerModel {
     @Email(message = "Email is not valid")
     private String email;
 
+    @Column(name = "password")
+    private String password;
+
     @Column(name = "registration_date")
     private LocalDateTime registrationDate;
 
@@ -63,35 +68,37 @@ public class CustomerModel {
     @PositiveOrZero(message = "Credit limit cannot be negative")
     private double creditLimit;
 
-    public enum CustomerType {
-    INDIVIDUAL,
-    BUSINESS
-    };
-
     @Schema(description = "Customer type", example = "BUSINESS")
     @Enumerated(EnumType.STRING)
     @Column(name = "customer_type")
     private CustomerType customerType;
 
-    public CustomerModel(CustomerDTO customerDTO) {
-        this.companyName = customerDTO.getCompanyName();
-        this.contactName = customerDTO.getContactName();
-        this.contactTitle = customerDTO.getContactTitle();
-        this.address = customerDTO.getAddress();
-        this.city = customerDTO.getCity();
-        this.region = customerDTO.getRegion();
-        this.postalCode = customerDTO.getPostalCode();
-        this.country = customerDTO.getCountry();
-        this.phone = customerDTO.getPhone();
-        this.email = customerDTO.getEmail();
-        this.registrationDate = customerDTO.getRegistrationDate() != null
-                                            ? customerDTO.getRegistrationDate()
+    @Schema(description = "Role Type", example = "USER")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role")
+    private Role role = Role.USER;
+
+    public CustomerModel(v1CustomerDTO v1CustomerDTO) {
+        this.companyName = v1CustomerDTO.getCompanyName();
+        this.contactName = v1CustomerDTO.getContactName();
+        this.contactTitle = v1CustomerDTO.getContactTitle();
+        this.address = v1CustomerDTO.getAddress();
+        this.city = v1CustomerDTO.getCity();
+        this.region = v1CustomerDTO.getRegion();
+        this.postalCode = v1CustomerDTO.getPostalCode();
+        this.country = v1CustomerDTO.getCountry();
+        this.phone = v1CustomerDTO.getPhone();
+        this.email = v1CustomerDTO.getEmail();
+        this.password = v1CustomerDTO.getPassword();
+        this.registrationDate = v1CustomerDTO.getRegistrationDate() != null
+                                            ? v1CustomerDTO.getRegistrationDate()
                                             : LocalDateTime.now();
-        this.creditLimit = customerDTO.getCreditLimit();
-        this.customerType = customerDTO.getCustomerType();
+        this.creditLimit = v1CustomerDTO.getCreditLimit();
+        this.customerType = v1CustomerDTO.getCustomerType();
+        this.role = v1CustomerDTO.getRole();
     }
 
-    public static CustomerModel fromCustomerDTO_toCustomerModel(CustomerDTO customerDTO) {
-        return new CustomerModel(customerDTO);
+    public static CustomerModel fromCustomerDTO_toCustomerModel(v1CustomerDTO v1CustomerDTO) {
+        return new CustomerModel(v1CustomerDTO);
     }
 }
