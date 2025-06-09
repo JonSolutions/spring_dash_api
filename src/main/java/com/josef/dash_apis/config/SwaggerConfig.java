@@ -22,7 +22,7 @@ public class SwaggerConfig {
                         .description("Customer Management Apis performing CRUD operations such as creating, updating, deleting, and retrieving customers, orders, etc."))
                 .externalDocs(new ExternalDocumentation()
                         .description("Complete API Documentation & Source Code")
-                        .url("https://github.com/JonSolutions/SpringSecurityAPI")
+                        .url("https://github.com/JonSolutions/spring_dash_api")
                 )
                 .components(new Components()
                         .addSecuritySchemes(SECURITY_SCHEME_NAME, new SecurityScheme()
