@@ -12,6 +12,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -59,6 +60,14 @@ public class v1CustomerService implements v1CustomerInterface {
             }
         }catch (Exception e){e.printStackTrace();}
         return com.josef.dash_apis.v1.v1dtos.v1CustomerDTO.fromCustomerModel_toCustomerDTO(newCustomer);
+    }
+
+    public List<v1CustomerDTO> addCustomers(List<v1CustomerDTO> v1CustomerDTOList){
+        List<v1CustomerDTO> customerDTOs = new ArrayList<>(List.of());
+        for(v1CustomerDTO v1customerDTO : v1CustomerDTOList){
+            customerDTOs.add(addCustomer(v1customerDTO));
+        }
+        return customerDTOs;
     }
 
     public v1CustomerDTO updateCustomer(Long id, v1CustomerDTO v1CustomerDTO){

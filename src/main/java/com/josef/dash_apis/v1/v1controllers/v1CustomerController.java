@@ -9,6 +9,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("api/v1/customers")
 @Tag(name = "Customer Controller", description = "Operations on customers")
@@ -48,6 +50,14 @@ public class v1CustomerController {
         return ResponseEntity.ok(v1CustomerService.addCustomer(v1CustomerDTO));
     }
 
+    @Operation(summary = "Adds multiple customers simultaneously", responses = {
+            @ApiResponse(responseCode = "201", description = "Customers created"),
+            @ApiResponse(responseCode = "400", description = "Invalid Request body")
+    })
+    @PostMapping("/add/multiple")
+    public List<v1CustomerDTO> addCustomers(@RequestBody List<v1CustomerDTO> v1CustomerDTOList) {
+        return v1CustomerService.addCustomers(v1CustomerDTOList);
+    }
 
     @Operation(summary = "Update existing customer", responses = {
             @ApiResponse(responseCode = "200", description = "Customer updated"),
